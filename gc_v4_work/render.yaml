@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: grand-city-street-life
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

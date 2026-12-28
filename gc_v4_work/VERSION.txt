@@ -1,0 +1,22 @@
+GRAND CITY: STREET LIFE
+Version: 5.0.0 deployment-ready Android + multiplayer source
+Date: 2026-12-28
+
+V5 release-preparation changes:
+- Consolidated V4 browser game, FastAPI/WebSocket multiplayer backend, room-code system,
+  responsive WebGL controls, PWA assets, and native Android WebView wrapper.
+- Updated Android package version to 5.0.0 / versionCode 5.
+- Retained low-memory graphics adaptation for Android phones (including 3 GB RAM class).
+- Added deployment checklist and explicit separation between source package, hosted game,
+  and compiled APK deliverables.
+- Kept Render free-tier Blueprint as the no-payment hosting target; no paid resources added.
+- Kept GitHub Actions APK build so Android SDK installation happens in GitHub's runner.
+
+Important status:
+- This ZIP is source code, not a compiled APK and not a deployed live server.
+- A GitHub repository must be created/connected by the owner, then the Render Blueprint
+  must be deployed from that repository. Those account-authorized actions cannot be done
+  without the user's GitHub/Render sign-in and approval.
+- After Render supplies the public HTTPS URL, run the GitHub Actions workflow with that
+  URL to produce app-debug.apk.
+- This is an evolving indie open-world prototype, not a finished GTA-scale AAA game.

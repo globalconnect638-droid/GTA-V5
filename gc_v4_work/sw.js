@@ -1,0 +1,5 @@
+const CACHE='grand-city-v8-android-v4-pedestrians';
+const SHELL=['/','/index.html','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(SHELL)}catch(e){};await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys())if(k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.pathname.startsWith('/api/')||url.pathname.startsWith('/ws/'))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(req);if(cached){fetch(req).then(r=>{if(r.ok)cache.put(req,r.clone())}).catch(()=>{});return cached}try{const response=await fetch(req);if(response.ok&&(url.origin===location.origin||url.hostname==='cdn.jsdelivr.net'))cache.put(req,response.clone());return response}catch(e){return cached||new Response('Offline resource unavailable',{status:503})}})())});

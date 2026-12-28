@@ -1,0 +1,11 @@
+{
+  "name": "grand-city-street-life-export",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node export_frames.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.51.0"
+  }
+}
