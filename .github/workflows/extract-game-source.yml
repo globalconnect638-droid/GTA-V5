@@ -1,0 +1,44 @@
+name: Extract Game Source ZIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP="Grand_City_V5_Free_Hosting_Android_Source.zip"
+          test -f "$ZIP" || { echo "Source ZIP not found"; exit 1; }
+          mkdir -p extracted-source
+          unzip -o "$ZIP" -d extracted-source
+          find extracted-source -type f -print
+          test "$(find extracted-source -type f | wc -l)" -gt 0
+
+      - name: Publish extracted files
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s dotglob
+          if [ -d extracted-source ]; then
+            cp -a extracted-source/. .
+            rm -rf extracted-source
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+          else
+            git commit -m "Extract Grand City V5 game source"
+            git push
+          fi
